@@ -142,7 +142,6 @@ module "images" {
 - The Proxmox provider must be configured with API access; OCI image pulls and uploads of large images may also require SSH access to the target node.
 - The target datastore must allow the requested `content_type`. Configure datastore content types in Proxmox under *Datacenter → Storage*.
 - All `common_*` variables are merged with per-file values; per-file values always take precedence.
-- `proxmox_oci_image` requires `bpg/proxmox >= 0.103.0`.
 
 ## Safe Image Cleanup
 
@@ -158,19 +157,29 @@ When a downloaded image is consumed by a VM (`disk.import_from`), removing the i
 
 The VM disk is decoupled from the image after first boot — Terraform destroys only the `proxmox_download_file` resource.
 
+## Importing Existing Files
+
+Files already present on a datastore can be imported instead of re-downloaded. The import ID format is `node_name/datastore_id:content_type/file_name`:
+
+```shell
+terraform import 'module.images.proxmox_download_file.this["ubuntu-iso"]' 'pve/local:iso/ubuntu-24.04-server.iso'
+```
+
+`proxmox_oci_image` does not support import.
+
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_proxmox"></a> [proxmox](#requirement\_proxmox) | >= 0.105.0 |
+| <a name="requirement_proxmox"></a> [proxmox](#requirement\_proxmox) | >= 0.111.1 |
 
 ## Providers
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_proxmox"></a> [proxmox](#provider\_proxmox) | >= 0.105.0 |
+| <a name="provider_proxmox"></a> [proxmox](#provider\_proxmox) | >= 0.111.1 |
 
 ## Modules
 
@@ -190,7 +199,7 @@ No modules.
 | <a name="input_common_datastore_id"></a> [common\_datastore\_id](#input\_common\_datastore\_id) | Default datastore ID for all file downloads. | `string` | `"local"` | no |
 | <a name="input_common_node_name"></a> [common\_node\_name](#input\_common\_node\_name) | Default Proxmox node name for all file downloads. | `string` | `"pve"` | no |
 | <a name="input_files"></a> [files](#input\_files) | Map of file download configurations keyed by a friendly name. | <pre>map(object({<br/>    url                     = string<br/>    node_name               = optional(string)<br/>    datastore_id            = optional(string)<br/>    content_type            = optional(string, "iso")<br/>    file_name               = optional(string)<br/>    checksum                = optional(string)<br/>    checksum_algorithm      = optional(string, "sha256")<br/>    decompression_algorithm = optional(string)<br/>    upload_timeout          = optional(number, 600)<br/>    overwrite               = optional(bool, true)<br/>    overwrite_unmanaged     = optional(bool, false)<br/>    verify                  = optional(bool, true)<br/>  }))</pre> | `{}` | no |
-| <a name="input_oci_images"></a> [oci\_images](#input\_oci\_images) | Map of OCI image pull configurations keyed by a friendly name. | <pre>map(object({<br/>    reference           = string<br/>    node_name           = optional(string)<br/>    datastore_id        = optional(string)<br/>    file_name           = optional(string)<br/>    overwrite           = optional(bool, true)<br/>    overwrite_unmanaged = optional(bool)<br/>    upload_timeout      = optional(number, 600)<br/>  }))</pre> | `{}` | no |
+| <a name="input_oci_images"></a> [oci\_images](#input\_oci\_images) | Map of OCI image pull configurations keyed by a friendly name. | <pre>map(object({<br/>    reference           = string<br/>    node_name           = optional(string)<br/>    datastore_id        = optional(string)<br/>    file_name           = optional(string)<br/>    overwrite           = optional(bool, true)<br/>    overwrite_unmanaged = optional(bool, false)<br/>    upload_timeout      = optional(number, 600)<br/>  }))</pre> | `{}` | no |
 
 ## Outputs
 

@@ -5,9 +5,12 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 env:
-  TFLINT_VERSION: v0.62.0
-  TERRAFORM_DOCS_VERSION: v0.22.0
+  TFLINT_VERSION: v0.63.1
+  TERRAFORM_DOCS_VERSION: v0.24.0
 
 jobs:
   pre-commit:
@@ -20,10 +23,10 @@ jobs:
           - "latest"
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: ${{ matrix.terraform }}
           terraform_wrapper: false
@@ -34,7 +37,7 @@ jobs:
           tflint_version: ${{ env.TFLINT_VERSION }}
 
       - name: Setup terraform-docs
-        uses: jaxxstorm/action-install-gh-release@v2.1.0
+        uses: jaxxstorm/action-install-gh-release@v3.0.0
         with:
           repo: terraform-docs/terraform-docs
           tag: ${{ env.TERRAFORM_DOCS_VERSION }}

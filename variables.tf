@@ -50,7 +50,7 @@ variable "oci_images" {
     datastore_id        = optional(string)
     file_name           = optional(string)
     overwrite           = optional(bool, true)
-    overwrite_unmanaged = optional(bool)
+    overwrite_unmanaged = optional(bool, false)
     upload_timeout      = optional(number, 600)
   }))
   default = {}
@@ -60,10 +60,12 @@ variable "common_node_name" {
   description = "Default Proxmox node name for all file downloads."
   type        = string
   default     = "pve"
+  nullable    = false
 }
 
 variable "common_datastore_id" {
   description = "Default datastore ID for all file downloads."
   type        = string
   default     = "local"
+  nullable    = false
 }
