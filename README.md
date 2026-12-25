@@ -20,7 +20,7 @@ Terraform module for downloading ISO images, cloud images, container templates, 
 ```hcl
 module "images" {
   source  = "danylomikula/download-file/proxmox"
-  version = "~> 1.1"
+  version = "~> 2.0"
 
   common_node_name    = "pve"
   common_datastore_id = "local"
@@ -42,7 +42,7 @@ module "images" {
 ```hcl
 module "images" {
   source  = "danylomikula/download-file/proxmox"
-  version = "~> 1.0"
+  version = "~> 2.0"
 
   common_node_name    = "pve"
   common_datastore_id = "local"
@@ -75,7 +75,7 @@ module "images" {
 ```hcl
 module "images" {
   source  = "danylomikula/download-file/proxmox"
-  version = "~> 1.0"
+  version = "~> 2.0"
 
   common_node_name    = "pve"
   common_datastore_id = "local"
@@ -91,7 +91,7 @@ module "images" {
 
 module "vms" {
   source  = "danylomikula/vm/proxmox"
-  version = "~> 1.0"
+  version = "~> 2.0"
 
   common_node_name    = "pve"
   common_datastore_id = "local-lvm"
@@ -117,7 +117,7 @@ module "vms" {
 ```hcl
 module "images" {
   source  = "danylomikula/download-file/proxmox"
-  version = "~> 1.0"
+  version = "~> 2.0"
 
   common_node_name    = "pve"
   common_datastore_id = "local"
@@ -159,11 +159,13 @@ The VM disk is decoupled from the image after first boot — Terraform destroys 
 
 ## Importing Existing Files
 
-Files already present on a datastore can be imported instead of re-downloaded. The import ID format is `node_name/datastore_id:content_type/file_name`:
+Files already present on a datastore can be imported. The import ID format is `node_name/datastore_id:content_type/file_name`:
 
 ```shell
 terraform import 'module.images.proxmox_download_file.this["ubuntu-iso"]' 'pve/local:iso/ubuntu-24.04-server.iso'
 ```
+
+The provider cannot read the source `url` back on import, so the next apply deletes the file and downloads it again.
 
 `proxmox_oci_image` does not support import.
 
@@ -172,14 +174,14 @@ terraform import 'module.images.proxmox_download_file.this["ubuntu-iso"]' 'pve/l
 
 | Name | Version |
 | ---- | ------- |
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_proxmox"></a> [proxmox](#requirement\_proxmox) | >= 0.111.1 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6.0 |
+| <a name="requirement_proxmox"></a> [proxmox](#requirement\_proxmox) | >= 0.127.0 |
 
 ## Providers
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_proxmox"></a> [proxmox](#provider\_proxmox) | >= 0.111.1 |
+| <a name="provider_proxmox"></a> [proxmox](#provider\_proxmox) | >= 0.127.0 |
 
 ## Modules
 

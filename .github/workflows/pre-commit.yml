@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 env:
-  TFLINT_VERSION: v0.63.1
-  TERRAFORM_DOCS_VERSION: v0.24.0
+  TFLINT_VERSION: v0.66.0
+  TERRAFORM_DOCS_VERSION: v0.25.1
 
 jobs:
   pre-commit:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       matrix:
         terraform:
-          - "1.5.0" # min version from versions.tf
+          - "1.6.0" # min version from versions.tf
           - "latest"
     steps:
       - name: Checkout
@@ -37,15 +37,15 @@ jobs:
           tflint_version: ${{ env.TFLINT_VERSION }}
 
       - name: Setup terraform-docs
-        uses: jaxxstorm/action-install-gh-release@v3.0.0
+        uses: jaxxstorm/action-install-gh-release@v4.0.0
         with:
           repo: terraform-docs/terraform-docs
           tag: ${{ env.TERRAFORM_DOCS_VERSION }}
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Run Pre-Commit
         uses: pre-commit/action@v3.0.1
